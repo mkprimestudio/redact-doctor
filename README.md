@@ -1,9 +1,14 @@
+![Before: a black box covers a line, and the words can still be copied out of the file. After: the characters are gone.](redact-doctor-before-after.png)
+
 # Redact Doctor
 
 A browser tool that finds redaction that only *covers* text in a PDF, and removes the text from the file itself.
 
-Live: **https://piclabs.app/tools/redact-doctor/**
-Arabic: **https://piclabs.app/ar/tools/redact-doctor/**
+**[Open the tool](https://piclabs.app/tools/redact-doctor/)** · [العربية](https://piclabs.app/ar/tools/redact-doctor/) · [Why a black box is not redaction](https://piclabs.app/learn/pdf-redaction/)
+
+No sign-up, no upload, works offline after the first visit.
+
+If it saves you from sending a file you shouldn't have, a star helps other people find it.
 
 ## The problem
 
