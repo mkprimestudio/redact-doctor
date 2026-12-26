@@ -1,22 +1,32 @@
-![Before: a black box covers a line, and the words can still be copied out of the file. After: the characters are gone.](redact-doctor-before-after.png)
+![Redact Doctor: a black box covers a line in a PDF, the text is still under it, the tool finds it and removes it](redact-doctor.gif)
 
 # Redact Doctor
 
-A browser tool that finds redaction that only *covers* text in a PDF, and removes the text from the file itself.
+**A black box in a PDF is not redaction.**
 
-**[Open the tool](https://piclabs.app/tools/redact-doctor/)** · [العربية](https://piclabs.app/ar/tools/redact-doctor/) · [Why a black box is not redaction](https://piclabs.app/learn/pdf-redaction/)
+[Use it now](https://piclabs.app/tools/redact-doctor/) · [العربية](https://piclabs.app/ar/tools/redact-doctor/) · [Why a black box is not redaction](https://piclabs.app/learn/pdf-redaction/)
 
-No sign-up, no upload, works offline after the first visit.
+[![License: MIT](https://img.shields.io/badge/license-MIT-2b4eff.svg)](LICENSE)
 
-If it saves you from sending a file you shouldn't have, a star helps other people find it.
+**Use it now, free:** [piclabs.app/tools/redact-doctor](https://piclabs.app/tools/redact-doctor/). Drop a PDF, read what it finds, remove it, download the clean file. No sign-up, nothing uploaded, and the page keeps working offline after the first visit.
+
+## Who this is for
+
+Anyone who has to send a document with something hidden in it. A lawyer sending a contract with the fee taken out. A clinic sending a patient record for a second opinion. An office sending a passport copy to a landlord. A visa file with a bank statement inside. A teacher sending a marked sheet home.
+
+If you have ever drawn a black box over a line and emailed the file, this tool is for you. It will probably find something.
+
+## What it looks like
+
+| What the tool finds | The same file after the text is removed |
+| --- | --- |
+| ![The tool listing the text hiding under the black box, in white text and in the personal data on the page](redact-doctor-found.png) | ![The cleaned copy reopened in the tool: nothing found](redact-doctor-clean.png) |
 
 ## The problem
 
-A black rectangle drawn over a line in a PDF covers the words. It does not delete them. The characters stay in the file, in the same place, and anyone who opens it can select the area and copy the words, search the document and jump to the covered line, extract the text, or convert the file to a word processor and read the whole page.
+A black rectangle drawn over a line in a PDF covers the words. It does not delete them. The characters stay in the file, in the same place, and anyone who opens it can select the area and copy the words, search the document and jump to the covered line, extract the text, or convert the file to Word and read the whole page.
 
-The same happens with the other ways a redaction fails: text set in white on a light page, text pushed off the edge of the page, text in a hidden layer, and a blur or a mosaic filter applied to the page picture instead of to the words.
-
-This matters most with the files people pass on quickly: a patient record sent for a second opinion, a contract sent for a signature, a copy of an identity document sent to a landlord, a bank statement sent with a visa file.
+The same thing happens with the other ways a redaction fails: white text on a light page, text pushed off the edge of the page, text in a hidden layer, and a blur or a mosaic applied to the page picture instead of to the words.
 
 ## What it finds
 
@@ -24,15 +34,18 @@ This matters most with the files people pass on quickly: a patient record sent f
 - text in white on a light page
 - text placed outside the visible page
 - text in hidden layers
-- file metadata, comments and personal data in the document
+- personal data on the page: email addresses, phone numbers, Egyptian national IDs, IBANs and card numbers
+- metadata, comments and hidden file information
 
 ## What it does
 
-It removes the characters from the page content instead of covering them, then checks the result: the tool reads the saved file again, and if any marked text survives it draws that page as a picture instead, so nothing readable is left behind. Text inside form fields or embedded objects that cannot be edited is listed, not silently removed.
+It removes the characters from the page content instead of covering them, then checks the result: the tool reads the saved file again, and if any marked text survives it draws that page as a picture instead, so nothing readable is left behind. Text inside form fields or embedded objects that cannot be edited is listed in the report, not silently removed.
+
+You can also draw your own boxes on the page for anything the tool did not flag.
 
 ## How it runs
 
-Everything happens in your browser. The file is opened in the tab, the text is removed there, and the result is downloaded from the tab. Nothing is uploaded, there is no account, and the page keeps working offline after the first visit.
+Everything happens in your browser. The file is opened in the tab, the text is removed there, and the result is downloaded from the tab. Nothing is uploaded, there is no account, and there is no server to trust with the document. The page keeps working offline after the first visit.
 
 ## Files
 
@@ -49,50 +62,51 @@ Put `redactdoctor.js` next to `install-redact-doctor.mjs` in the same directory,
 node install-redact-doctor.mjs --tree /path/to/site-tree
 ```
 
+## Licence
+
+MIT. See [LICENSE](LICENSE).
+
 ---
 
 # كاشف التنقيح
 
-أداة تعمل في المتصفح تكشف التنقيح الذي يغطي النص فقط في ملف PDF، ثم تحذف النص من الملف نفسه.
+**المستطيل الأسود في ملف PDF مش تنقيح.**
 
-الموقع: **https://piclabs.app/ar/tools/redact-doctor/**
-بالإنجليزي: **https://piclabs.app/tools/redact-doctor/**
+[استخدمها الآن](https://piclabs.app/ar/tools/redact-doctor/) · [English](https://piclabs.app/tools/redact-doctor/) · [ليه المستطيل الأسود مش تنقيح](https://piclabs.app/learn/pdf-redaction/)
+
+**استخدمها الآن، مجانًا:** [piclabs.app/ar/tools/redact-doctor](https://piclabs.app/ar/tools/redact-doctor/). نزّل ملف PDF، شوف الأداة لقت إيه، امسحه، ونزّل الملف النضيف. من غير تسجيل، ومن غير رفع، والصفحة بتشتغل بدون إنترنت بعد أول زيارة.
+
+## الأداة دي لمين
+
+لأي حد بيبعت مستند فيه حاجة مخبّية. محامي بيبعت عقد شال منه المبلغ. عيادة بتبعت تقرير مريض لرأي تاني. مكتب بيبعت صورة بطاقة لمالك عقار. ملف تأشيرة فيه كشف حساب. مدرّس بيبعت ورقة مصححة للبيت.
+
+لو عمرك رسمت مستطيل أسود فوق سطر وبعتّ الملف، الأداة دي ليك. وغالبًا هتلاقي حاجة.
 
 ## المشكلة
 
-المستطيل الأسود الذي يُرسم فوق سطر في ملف PDF يغطي الكلمات، ولا يحذفها. تبقى الحروف داخل الملف وفي مواضعها، ويستطيع أي شخص يفتح الملف أن يحدّد المنطقة وينسخ ما تحتها، أو يبحث في المستند فيصل إلى السطر المغطّى، أو يستخرج نص الملف، أو يحوّله إلى برنامج معالجة نصوص فيقرأ الصفحة كاملة.
+المستطيل الأسود اللي بيترسم فوق سطر في PDF بيغطي الكلمات، ومش بيحذفها. الحروف بتفضل جوه الملف وفي مكانها، وأي حد يفتح الملف يقدر يحدد المنطقة وينسخ الكلام اللي تحتها، أو يبحث في المستند فيوصل للسطر المغطّى، أو يستخرج نص الملف، أو يحوّله لـ Word ويقرا الصفحة كلها.
 
-والأمر نفسه يحدث مع بقية الطرق التي يفشل بها التنقيح: نص بلون أبيض على صفحة فاتحة، أو نص مدفوع خارج حدود الصفحة، أو نص داخل طبقة مخفية، أو تمويه أو تشويه مطبّق على صورة الصفحة بدلًا من الكلمات.
+ونفس الحكاية مع بقية الطرق اللي التنقيح بيفشل بيها: نص أبيض على صفحة فاتحة، نص مدفوع بره حدود الصفحة، نص في طبقة مخفية، وتمويه أو تشويه متطبّق على صورة الصفحة بدل الكلمات.
 
-وتظهر خطورة ذلك في الملفات التي تُرسل على عجل: تقرير مريض يُرسل لرأي طبي ثانٍ، وعقد يُرسل للتوقيع، وصورة بطاقة هوية تُرسل إلى مالك عقار، وكشف حساب بنكي يُرسل مع ملف تأشيرة.
-
-## ما تكشفه
+## بتكشف إيه
 
 - نص تحت مستطيل مملوء
 - نص بلون أبيض على صفحة فاتحة
 - نص موضوع خارج الصفحة الظاهرة
 - نص داخل طبقات مخفية
-- البيانات الوصفية والتعليقات والبيانات الشخصية داخل المستند
+- بيانات شخصية على الصفحة: إيميلات، أرقام موبايل، أرقام قومية مصرية، IBAN، وأرقام كروت
+- البيانات الوصفية والتعليقات ومعلومات مخفية في الملف
 
-## ما تفعله
+## بتعمل إيه
 
-تحذف الحروف من محتوى الصفحة بدلًا من تغطيتها، ثم تتحقق من النتيجة: تقرأ الملف المحفوظ مرة أخرى، وإذا بقي أي نص كان معلَّمًا فإنها ترسم تلك الصفحة كصورة، فلا يبقى شيء يمكن قراءته. والنص داخل حقول النماذج أو العناصر المضمّنة التي لا يمكن تحريرها يُعرض في تقرير، ولا يُحذف بصمت.
+بتحذف الحروف من محتوى الصفحة بدل ما تغطيها، وبعدين تتأكد من النتيجة: بتقرا الملف المحفوظ تاني، ولو أي نص كان معلَّم لسه موجود بترسم الصفحة دي كصورة، فما يفضلش حاجة تتقرا. والنص اللي جوه حقول نماذج أو عناصر مدمجة ومش قابل للتعديل بيتكتب في التقرير، ومش بيتشال في السر.
 
-## كيف تعمل
+وتقدر كمان ترسم مربعات بنفسك على الصفحة لأي حاجة الأداة معلّمتش عليها.
 
-كل شيء يحدث داخل متصفحك. يُفتح الملف في التبويب، ويُحذف النص هناك، ويُنزّل الناتج من التبويب. لا يُرفع أي شيء، ولا يوجد حساب، وتستمر الصفحة في العمل بدون اتصال بعد أول زيارة.
+## بتشتغل إزاي
 
-## الملفات
+كل حاجة بتحصل في المتصفح. الملف بيتفتح في التاب، والنص بيتشال هناك، والنتيجة بتتنزّل من التاب. مفيش رفع، ومفيش حساب، ومفيش سيرفر تثق فيه بالمستند. والصفحة بتفضل شغالة بدون إنترنت بعد أول زيارة.
 
-- `redactdoctor.js` — الأداة نفسها
-- `install-redact-doctor.mjs` — سكربت التركيب الذي يضيف الأداة إلى شجرة موقع piclabs.app
-- `site/tools/redact-doctor/index.html` — الصفحة الإنجليزية المنشورة
-- `site/ar/tools/redact-doctor/index.html` — الصفحة العربية المنشورة
+## الترخيص
 
-## تشغيل سكربت التركيب
-
-ضع `redactdoctor.js` بجوار `install-redact-doctor.mjs` في المجلد نفسه، ثم:
-
-```bash
-node install-redact-doctor.mjs --tree /path/to/site-tree
-```
+MIT. شوف [LICENSE](LICENSE).
